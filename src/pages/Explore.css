@@ -1,0 +1,92 @@
+/* explore page styles, uses the theme variables from index.css */
+.search-section,
+.filters,
+.recall-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1rem;
+    text-align: left;
+}
+
+.search-bar {
+    display: flex;
+    gap: .5rem;
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+    padding: .5rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text-h);
+}
+
+.filters {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.filters .filer-header {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.filter-box {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+
+.filter-box select {
+    padding: .5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text-h);
+}
+
+.recalls {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.recall-cards {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    background: var(--code-bg);
+}
+
+.recall-cards h3 {
+    margin: 0 0 .5rem;
+    color: var(--text-h);
+}
+
+.recall-cards p {
+    margin: .25rem 0;
+}
+
+.recall-cards a {
+    color: var(--accent);
+}
+
+.nothing-found,
+.loading,
+.error {
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.error {
+    color: #c0392b;
+}
+
+/* header-1 has a black background (Home.css), so the title needs a light color */
+.main-header {
+    color: white;
+    font: 24px 'Open Sans', sans-serif;
+}
