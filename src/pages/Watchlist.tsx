@@ -110,78 +110,81 @@ export default function Watchlist() {
 
     // returns main watchlist page once data is loaded
     return (
-        <main className="dw-page">
-            <header>
-                <h1>Your watchlist</h1>
-                <p>
+        <>
+            {/* page banner, shares its styling with the other pages */}
+            <header className="header-1">
+                <h1 className="main-header">Your Watchlist</h1>
+                <p className="header-description">
                     Choose the food categories and allergens you want to track. Matching recalls appear below,
                     and your choices are saved in this browser.
                 </p>
             </header>
 
-            {saveError && <p className="dw-error" role="alert">{saveError}</p>} {/* displays error if preferences couldn't be saved */}
+            <main className="dw-page">
+                {saveError && <p className="dw-error" role="alert">{saveError}</p>} {/* displays error if preferences couldn't be saved */}
 
-            {/* preference picker for food categories */}
-            <PreferencePicker
-                legend="Food categories"
-                options={categoryOptions}
-                selected={preferences.categories}
-                onChange={updateCategories}
-            />
+                {/* preference picker for food categories */}
+                <PreferencePicker
+                    legend="Food categories"
+                    options={categoryOptions}
+                    selected={preferences.categories}
+                    onChange={updateCategories}
+                />
 
-            {/* preference picker for allergens */}
-            <PreferencePicker
-                legend="Allergens"
-                options={allergenOptions}
-                selected={preferences.allergens}
-                onChange={updateAllergens}
-            />
+                {/* preference picker for allergens */}
+                <PreferencePicker
+                    legend="Allergens"
+                    options={allergenOptions}
+                    selected={preferences.allergens}
+                    onChange={updateAllergens}
+                />
 
-            {/* clear button only appears if user has selected preferences */}
-            {hasPreferences && (
-                <button
-                    type="button"
-                    className="dw-clear"
-                    onClick={() => {
-                        updateCategories([]); // clears selected categories
-                        updateAllergens([]); // clears selected allergens
-                    }}
-                >
-                    Clear all preferences
-                </button>
-            )}
-
-            {/* section displaying recalls matching the user's selections */}
-            <section aria-live="polite">
-                <h2>
-                    {hasPreferences
-                        ? `${matchedRecalls.length} matching recall${matchedRecalls.length === 1 ? "" : "s"}` // displays number of matching recalls & handles singular/plural
-                        : "Matching recalls"}
-                </h2>
-
-                {!hasPreferences ? ( // checks if user has selected any preferences
-                    <p className="dw-empty">
-                        Your watchlist is empty. Select a category or allergen above to start tracking recalls.
-                    </p>
-                ) : matchedRecalls.length === 0 ? ( // displays message if no recalls match selected preferences
-                    <p className="dw-empty">
-                        No current recalls match your selections. Check back later or add more categories.
-                    </p>
-                ) : (
-                    // displays cards for recalls that match the user's preferences
-                    <ul className="dw-matches">
-                        {matchedRecalls.map((recall) => ( // loops through matched recalls & creates a card for each one
-                            <MatchCard key={recall.id} recall={recall} />
-                        ))}
-                    </ul>
+                {/* clear button only appears if user has selected preferences */}
+                {hasPreferences && (
+                    <button
+                        type="button"
+                        className="dw-clear"
+                        onClick={() => {
+                            updateCategories([]); // clears selected categories
+                            updateAllergens([]); // clears selected allergens
+                        }}
+                    >
+                        Clear all preferences
+                    </button>
                 )}
-            </section>
 
-            {/* displays API attribution & license information */}
-            <footer className="dw-attribution">
-                Data from <a href="https://dailyfoodrecalls.com">Daily Food Recalls</a>, licensed under{" "}
-                <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-            </footer>
-        </main>
+                {/* section displaying recalls matching the user's selections */}
+                <section aria-live="polite">
+                    <h2>
+                        {hasPreferences
+                            ? `${matchedRecalls.length} matching recall${matchedRecalls.length === 1 ? "" : "s"}` // displays number of matching recalls & handles singular/plural
+                            : "Matching recalls"}
+                    </h2>
+
+                    {!hasPreferences ? ( // checks if user has selected any preferences
+                        <p className="dw-empty">
+                            Your watchlist is empty. Select a category or allergen above to start tracking recalls.
+                        </p>
+                    ) : matchedRecalls.length === 0 ? ( // displays message if no recalls match selected preferences
+                        <p className="dw-empty">
+                            No current recalls match your selections. Check back later or add more categories.
+                        </p>
+                    ) : (
+                        // displays cards for recalls that match the user's preferences
+                        <ul className="dw-matches">
+                            {matchedRecalls.map((recall) => ( // loops through matched recalls & creates a card for each one
+                                <MatchCard key={recall.id} recall={recall} />
+                            ))}
+                        </ul>
+                    )}
+                </section>
+
+                {/* displays API attribution & license information */}
+                <footer className="dw-attribution">
+                    Data from <a href="https://dailyfoodrecalls.com">Daily Food Recalls</a>, licensed under{" "}
+                    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+                </footer>
+            </main>
+        </>
     );
 }

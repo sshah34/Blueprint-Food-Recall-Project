@@ -1,81 +1,55 @@
-  .header-1 {
-    text-align: center;
-    background-color: black;
-  }
+/* home page only, shared styles live in index.css */
 
-  .header-title {
-    color: #234936;
-    font: 24px 'Open Sans', sans-serif;
-  }
+.header-image {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: 320px;
+  margin: 1.5rem auto 0;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
 
-  .header-description {
-    color: white;
-    font: 20px 'Open Sans', sans-serif;
-  }
+.section-1 {
+  max-width: 560px;
+  margin: 2rem auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
 
-  .header-image {
-    display: block;
-    width: 100%;
-    height: 400px;
-    object-fit: cover;
-    object-position: center;
-    border: 10px solid black;
-    box-sizing: border-box;
-  }
+.updates-form {
+  text-align: left;
+}
 
-  .section-1 {
-    text-align: center;
-    color: white;
-    font: 18px 'Open Sans', sans-serif;
-    background-color: black;
-  }
+.updates-form label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
 
-  .submit-button {
-    background-color: #234936;
-    color: white;
-    padding: 0.75rem 1.5rem;
-    border: none;
-    border-radius: 6px;
-    font: 18px 'Open Sans', sans-serif;
-    cursor: pointer;
-    transition: color 0.2s ease;
-  }
+.updates-form input {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+}
 
-  .updates-form label {
-    color: white;
-    font: 18px 'Open Sans', sans-serif;
-    margin-bottom: 0.5rem;
-  }
+.updates-form .submit-button {
+  width: 100%;
+}
 
-  .updates-form input {
-    display: block;
-    width: 100%;
-    padding: 0.75rem;
-    margin-bottom: 1.25rem;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    color: white;
-    font: 18px 'Open Sans', sans-serif;
-    box-sizing: border-box;
-  }
+.form-message {
+  margin: 1rem 0 0;
+  text-align: center;
+  color: var(--success);
+  font-weight: 600;
+}
 
-  .submit-button:hover {
-    background-color: #194728
-  }
-
-  .form-message {
-    margin-top: 1rem;
-    color: #7fd1a0;
-  }
-
-  .form-error {
-    color: #ff8a80;
-  }
-
-  .footer {
-    text-align: center;
-    color: white;
-    font: 12px 'Open Sans', sans-serif;
-    background-color: black;
-    padding: 1rem;
-  }
+.form-error {
+  color: var(--danger);
+}

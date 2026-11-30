@@ -5,22 +5,16 @@
     max-width: 960px;
     margin: 0 auto;
     padding: 1rem;
-    text-align: left;
 }
 
 .search-bar {
     display: flex;
-    gap: .5rem;
+    gap: 0.5rem;
 }
 
 .search-bar input {
     flex: 1;
     min-width: 0;
-    padding: .5rem .75rem;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--bg);
-    color: var(--text-h);
 }
 
 .filters {
@@ -37,15 +31,11 @@
 .filter-box {
     display: flex;
     flex-direction: column;
-    gap: .25rem;
+    gap: 0.25rem;
 }
 
-.filter-box select {
-    padding: .5rem;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--bg);
-    color: var(--text-h);
+.filter-box label {
+    font-weight: 600;
 }
 
 .recalls {
@@ -55,23 +45,20 @@
 }
 
 .recall-cards {
+    padding: 1rem 1.25rem;
+    background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1rem;
-    background: var(--code-bg);
+    border-top: 4px solid var(--primary);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
 
 .recall-cards h3 {
-    margin: 0 0 .5rem;
-    color: var(--text-h);
+    margin: 0 0 0.5rem;
 }
 
 .recall-cards p {
-    margin: .25rem 0;
-}
-
-.recall-cards a {
-    color: var(--accent);
+    margin: 0.25rem 0;
 }
 
 .nothing-found,
@@ -79,14 +66,9 @@
 .error {
     padding: 2rem 1rem;
     text-align: center;
+    color: var(--text-muted);
 }
 
 .error {
-    color: #c0392b;
-}
-
-/* header-1 has a black background (Home.css), so the title needs a light color */
-.main-header {
-    color: white;
-    font: 24px 'Open Sans', sans-serif;
+    color: var(--danger);
 }
