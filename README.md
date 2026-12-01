@@ -136,9 +136,9 @@ There is no backend server. Two items are stored in the browser's `localStorage`
 
 | Member | Responsibilities |
 |---|---|
-| [Name] | Data layer: API, types, hooks, utilities |
-| [Name] | Home and Explore pages |
-| [Name] | Discover and Watchlist pages |
+| Shreya Shah | Data layer: API, types, hooks, utilities |
+| Kriti Agrawal | Home and Explore pages |
+| Siya Patel | Discover and Watchlist pages |
 
 [Edit this table so it matches who did what.]
 
