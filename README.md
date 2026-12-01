@@ -140,8 +140,6 @@ There is no backend server. Two items are stored in the browser's `localStorage`
 | Kriti Agrawal | Home and Explore pages |
 | Siya Patel | Discover and Watchlist pages |
 
-[Edit this table so it matches who did what.]
-
 ## Known Limitations and Future Work
 
 - Each page calls `useRecalls()` separately, so data is fetched again when the page changes. Sharing it with React Context or caching would avoid this.
