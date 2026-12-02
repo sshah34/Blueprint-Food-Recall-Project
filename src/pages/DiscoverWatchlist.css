@@ -197,3 +197,13 @@
 .recharts-pie-label-text {
     fill: var(--text);
 }
+
+/* recharts colors the hover text with each bar's color, which is too dark on this background */
+.recharts-tooltip-item,
+.recharts-tooltip-label {
+    color: var(--text) !important;
+}
+
+.recharts-tooltip-cursor {
+    fill: rgba(255, 255, 255, 0.08);
+}
