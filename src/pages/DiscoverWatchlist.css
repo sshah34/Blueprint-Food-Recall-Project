@@ -1,24 +1,11 @@
 /* Uses the theme variables from index.css (--text, --border, --accent, --surface, --primary-soft). */
 
-/* Main page container */
 .dw-page {
-    width: 100%;
-    margin: 0 auto;
-    padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 3rem;
-    box-sizing: border-box;
-}
-
-/* Keeps Watchlist content from stretching too wide */
-.dw-watchlist {
     max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
 }
 
-/* Allows Discover charts to use more space on large screens */
-.dw-discover {
-    max-width: 1440px;
-}
-
-/* Page headings */
 .dw-page h2 {
     margin: 1.5rem 0 0.5rem;
     font-size: 1.15rem;
@@ -29,14 +16,12 @@
     font-size: 1rem;
 }
 
-/* Muted text */
 .dw-muted {
     margin: 0.1rem 0;
     font-size: 0.9rem;
     color: var(--text-muted);
 }
 
-/* Loading and error messages */
 .dw-state {
     padding: 3rem 1rem;
     text-align: center;
@@ -48,16 +33,14 @@
     text-align: center;
 }
 
-/* Summary statistic cards */
 .dw-stats {
     display: grid;
     gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     margin-bottom: 1.5rem;
 }
 
 .dw-stats div {
-    min-width: 0;
     padding: 1rem 1.25rem;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -77,31 +60,24 @@
     color: var(--text-muted);
 }
 
-/* Responsive chart layout */
 .dw-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
-    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
 }
 
 .dw-grid section {
-    min-width: 0;
     padding: 0.25rem 1.25rem 1rem;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    box-sizing: border-box;
 }
 
-/* Makes the top food categories chart span both columns */
 .dw-wide {
     grid-column: 1 / -1;
-    min-width: 0;
 }
 
-/* Watchlist preference pickers */
 .dw-picker {
     margin: 1.25rem 0;
     padding: 0.5rem 1rem 1rem;
@@ -115,7 +91,6 @@
     font-weight: 700;
 }
 
-/* Category and allergen chips */
 .dw-chips {
     display: flex;
     flex-wrap: wrap;
@@ -124,21 +99,17 @@
 
 .dw-chip {
     position: relative;
-    display: inline-flex;
-    align-items: center;
+    text-transform: capitalize;
     padding: 0.3rem 0.85rem;
     border: 1px solid var(--border);
     border-radius: 999px;
     font-size: 0.9rem;
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
 }
 
 .dw-chip input {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
     margin: 0;
     opacity: 0;
     cursor: pointer;
@@ -159,7 +130,6 @@
     outline-offset: 2px;
 }
 
-/* Clear preferences button */
 .dw-clear {
     padding: 0.45rem 1rem;
     background: none;
@@ -174,7 +144,6 @@
     background: var(--primary-soft);
 }
 
-/* Empty states */
 .dw-empty {
     padding: 1.5rem;
     border: 1px dashed var(--border);
@@ -182,7 +151,6 @@
     color: var(--text-muted);
 }
 
-/* Matching recall list */
 .dw-matches {
     display: grid;
     gap: 0.75rem;
@@ -191,79 +159,41 @@
 }
 
 .dw-match {
-    min-width: 0;
     padding: 0.75rem 1.25rem;
     background: var(--surface);
     border: 1px solid var(--border);
     border-left: 4px solid var(--danger);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    overflow-wrap: anywhere;
 }
 
 .dw-match a {
     font-size: 0.9rem;
 }
 
-/* API attribution */
 .dw-attribution {
     margin-top: 2.5rem;
     font-size: 0.85rem;
     color: var(--text-muted);
 }
 
-/* Tablet and smaller screens */
-@media (max-width: 850px) {
-    .dw-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .dw-wide {
-        grid-column: auto;
-    }
-
-    .dw-page {
-        padding: 1.25rem 1rem 2.5rem;
-    }
+.dw-note {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
 }
 
-/* Mobile screens */
-@media (max-width: 480px) {
-    .dw-page {
-        padding: 1rem 0.75rem 2rem;
-    }
+.dw-stats strong.dw-stat-text {
+    font-size: 1.15rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
 
-    .dw-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.65rem;
-    }
+/* recharts draws legend and pie labels in each series color, this keeps them readable on the page background */
+.recharts-legend-item-text {
+    color: var(--text) !important;
+}
 
-    .dw-stats div {
-        padding: 0.8rem;
-    }
-
-    .dw-stats strong {
-        font-size: 1.8rem;
-    }
-
-    .dw-picker {
-        padding: 0.5rem 0.75rem 0.85rem;
-    }
-
-    .dw-chips {
-        gap: 0.4rem;
-    }
-
-    .dw-chip {
-        padding: 0.35rem 0.7rem;
-        font-size: 0.82rem;
-    }
-
-    .dw-grid section {
-        padding: 0.25rem 0.75rem 0.75rem;
-    }
-
-    .dw-match {
-        padding: 0.75rem;
-    }
+.recharts-pie-label-text {
+    fill: var(--text);
 }

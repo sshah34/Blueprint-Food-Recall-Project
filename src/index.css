@@ -1,36 +1,20 @@
 /* shared theme for every page: change the colors here and the whole app updates */
 :root {
   --primary: #0f766e;
-  --primary-dark: #0b5a54;
-  --primary-soft: #e0f1ee;
-  --accent: #0f766e;
-  --bg: #f3f9f8;
-  --surface: #ffffff;
-  --text: #1d2d2c;
-  --text-muted: #566a68;
-  --border: #d3e2df;
-  --danger: #c0392b;
+  --primary-strong: #0b5a54;
+  --primary-soft: #17312e;
+  --accent: #5fd0c0;
+  --bg: #0e1a19;
+  --surface: #162624;
+  --text: #e4f0ee;
+  --text-muted: #9db5b1;
+  --border: #2a403d;
+  --danger: #e0705f;
   --warning: #d99a2b;
-  --success: #2f9e6b;
+  --success: #4cc38a;
   --radius: 12px;
-  --shadow: 0 1px 3px rgba(15, 60, 56, 0.08), 0 8px 20px rgba(15, 60, 56, 0.06);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   --font: "Open Sans", system-ui, sans-serif;
-
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --primary-soft: #17312e;
-    --accent: #5fd0c0;
-    --bg: #0e1a19;
-    --surface: #162624;
-    --text: #e4f0ee;
-    --text-muted: #9db5b1;
-    --border: #2a403d;
-    --danger: #e0705f;
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-  }
 }
 
 * {
@@ -53,6 +37,11 @@ body {
 
 #root>main {
   flex: 1;
+}
+
+/* #root is a flex column, so without this any block using margin: 0 auto shrinks to its content instead of using its max-width */
+#root>* {
+  width: 100%;
 }
 
 h1,
@@ -165,7 +154,7 @@ a:focus-visible {
 }
 
 .submit-button:hover {
-  background: var(--primary-dark);
+  background: var(--primary-strong);
 }
 
 /* footer */
@@ -177,4 +166,24 @@ a:focus-visible {
   text-align: center;
   font-size: 0.85rem;
   color: var(--text-muted);
+}
+
+/* small screens: brand on its own row, the four links share the row below it */
+@media (max-width: 640px) {
+  .site-nav {
+    padding: 0.5rem 0.75rem;
+    gap: 0.25rem;
+  }
+
+  .site-nav .brand {
+    flex: 1 1 100%;
+    margin: 0 0 0.15rem;
+  }
+
+  .site-nav a:not(.brand) {
+    flex: 1;
+    padding: 0.4rem 0.3rem;
+    font-size: 0.9rem;
+    text-align: center;
+  }
 }
